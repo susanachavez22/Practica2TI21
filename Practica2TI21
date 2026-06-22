@@ -1,0 +1,79 @@
+#Constantes
+CAL_MINIMA = 6.0
+NUM_ESTUDIANTES = 15
+
+#Listas vacías para guardar datos
+alumnos = [None] * NUM_ESTUDIANTES
+calificacion = [None] * NUM_ESTUDIANTES
+
+#Captura de datos
+for i in range(NUM_ESTUDIANTES):
+    alumnos[i] = input(f"Ingrese el nombre del estudiante {i + 1}: ")
+    calificacion[i] = float(input(f"Ingrese la calificación de {alumnos[i]}: "))
+
+#Validación de rango
+    while calificacion[i] < 0 or calificacion[i] > 10:
+        print("Calificación inválida. Debe ser entre 0 y 10.")
+        calificacion[i] = float(input("Calificación (0-10): "))
+
+#Encabezado
+print("=" * 65)
+print(f"{'Nombre':<15}{'Calificación':<15}{'Estado':<15}{'Letra':<20}")
+print("=" * 65)
+
+#Clasificación
+for i in range(NUM_ESTUDIANTES):
+    nota = calificacion[i]
+
+    estado = "Aprobado" if nota >= CAL_MINIMA else "Reprobado"
+
+    if nota >= 9.0:
+        letra = "A - Excelente"
+    elif nota >= 8.0:
+        letra = "B - Bien"
+    elif nota >= 7.0:
+        letra = "C - Suficiente"
+    elif nota >= 6.0:
+        letra = "D - Aprobado mínimo"
+    else:
+        letra = "F - Reprobado"
+
+    print(f"{alumnos[i]:<15}{nota:<15.1f}{estado:<15}{letra:<20}")
+
+print("=" * 65)
+
+#Estadísticas globales
+total = 0
+aprobados = 0
+
+max_calificacion = -1
+min_calificacion = 11
+mejor_estudiante = ""
+peor_estudiante = ""
+
+for i in range(NUM_ESTUDIANTES):
+    nota = calificacion[i]
+    total += nota
+
+    if nota >= CAL_MINIMA:
+        aprobados += 1
+
+    if nota > max_calificacion:
+        max_calificacion = nota
+        mejor_estudiante = alumnos[i]
+
+    if nota < min_calificacion:
+        min_calificacion = nota
+        peor_estudiante = alumnos[i]
+
+promedio = total / NUM_ESTUDIANTES
+reprobados = NUM_ESTUDIANTES - aprobados
+porcentaje = (aprobados / NUM_ESTUDIANTES) * 100
+
+#Resultados finales
+print(f"Promedio del grupo: {promedio:.2f}")
+print(f"Aprobados: {aprobados} | Reprobados: {reprobados}")
+print(f"Mejor calificación: {mejor_estudiante} con {max_calificacion:.1f}")
+print(f"Peor calificación: {peor_estudiante} con {min_calificacion:.1f}")
+print(f"Porcentaje de aprobación: {porcentaje:.1f}%")
+print("=" * 65)
